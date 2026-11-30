@@ -64,7 +64,8 @@ def scheme_apply(procedure, args, env):
         # END PROBLEM 9
     elif isinstance(procedure, MuProcedure):
         # BEGIN PROBLEM 11
-        "*** YOUR CODE HERE ***"
+        child = env.make_child_frame(procedure.formals, args)
+        return eval_all(procedure.body, child)
         # END PROBLEM 11
     else:
         assert False, f"Unexpected procedure: {procedure}"

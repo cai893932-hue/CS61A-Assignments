@@ -54,11 +54,12 @@ class Frame:
         if len(formals) != len(vals):
             raise SchemeError("Incorrect number of arguments to function call")
         # BEGIN PROBLEM 8
-        child = Frame(self)
-        while formals is not nil:
-            child.define(formals.first, vals.first)
-            formals, vals = formals.rest, vals.rest
-        return child
+        child_frame = Frame(self)
+        while formals is not nil and vals is not nil:
+            child_frame.define(formals.first, vals.first)
+            formals = formals.rest
+            vals = vals.rest
+        return child_frame
         # END PROBLEM 8
 
 

@@ -47,7 +47,12 @@ def do_define_form(expressions, env):
     elif isinstance(signature, Pair) and scheme_symbolp(signature.first):
         # defining a named procedure e.g. (define (f x y) (+ x y))
         # BEGIN PROBLEM 10
-        "*** YOUR CODE HERE ***"
+        func_name = signature.first
+        formals = signature.rest
+        body = expressions.rest
+        lambda_expr = Pair("lambda", Pair(formals, body))
+        lambda_procedure = scheme_eval(lambda_expr, env)
+        env.define(func_name, lambda_procedure)
         # END PROBLEM 10
     else:
         bad_signature = signature.first if isinstance(signature, Pair) else signature
@@ -237,7 +242,8 @@ def do_mu_form(expressions, env):
     formals = expressions.first
     validate_formals(formals)
     # BEGIN PROBLEM 11
-    "*** YOUR CODE HERE ***"
+    body = expressions.rest
+    return MuProcedure(formals, body)
     # END PROBLEM 11
 
 
