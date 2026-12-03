@@ -89,7 +89,10 @@ def eval_all(expressions, env):
     # BEGIN PROBLEM 6
     result = None
     while expressions is not nil:
-        result = scheme_eval(expressions.first, env)
+        if expressions.rest is nil:
+            result = scheme_eval(expressions.first, env, True)
+        else:
+            result = scheme_eval(expressions.first, env)
         expressions = expressions.rest
     return result
     # END PROBLEM 6
@@ -131,8 +134,13 @@ def optimize_tail_calls(unoptimized_scheme_eval):
 
         result = Unevaluated(expr, env)
         # BEGIN OPTIONAL PROBLEM 1
-        "*** YOUR CODE HERE ***"
+        # Trampoline: keep re-evaluating the Unevaluated tail call in this
+        # same frame, so Python's call stack never grows with Scheme recursion.
+        result = unoptimized_scheme_eval(expr, env)
+        while isinstance(result, Unevaluated):
+            result = unoptimized_scheme_eval(result.expr, result.env)
         # END OPTIONAL PROBLEM 1
+        return result
 
     return optimized_eval
 
@@ -141,4 +149,4 @@ def optimize_tail_calls(unoptimized_scheme_eval):
 # Uncomment the following line to apply tail call optimization #
 ################################################################
 
-# scheme_eval = optimize_tail_calls(scheme_eval)
+scheme_eval = optimize_tail_calls(scheme_eval)
